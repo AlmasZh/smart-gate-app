@@ -124,40 +124,49 @@ class KZPlateParser:
         Analyze a list of OCR tokens and extract the most plausible
         Kazakhstan license plate match.
         """
-        # Filter and clean tokens
-        valid_tokens = []
-        for t in tokens:
+        # Filter and clean tokens while keeping original token indices
+        valid_entries: List[tuple[int, str]] = []
+        for idx, t in enumerate(tokens):
             if not cls.is_noise(t):
-                # If token has internal spaces or slashes, try cleaning it
                 clean = re.sub(r"[\s\-_]", "", t).upper()
                 if clean:
-                    valid_tokens.append(clean)
+                    valid_entries.append((idx, clean))
 
-        if not valid_tokens:
+        if not valid_entries:
             return None
 
         # 1. First test individual tokens
-        for token in valid_tokens:
+        for idx, token in valid_entries:
             result = cls.match_plate_string(token)
             if result:
+                result["matched_indices"] = [idx]
                 return result
 
         # 2. Test adjacent pairs
-        for i in range(len(valid_tokens) - 1):
-            pair = valid_tokens[i] + valid_tokens[i + 1]
-            result = cls.match_plate_string(pair)
+        for i in range(len(valid_entries) - 1):
+            idx1, t1 = valid_entries[i]
+            idx2, t2 = valid_entries[i + 1]
+            result = cls.match_plate_string(t1 + t2)
             if result:
+                result["matched_indices"] = [idx1, idx2]
                 return result
 
         # 3. Test triple combinations
-        for i in range(len(valid_tokens) - 2):
-            triple = valid_tokens[i] + valid_tokens[i + 1] + valid_tokens[i + 2]
-            result = cls.match_plate_string(triple)
+        for i in range(len(valid_entries) - 2):
+            idx1, t1 = valid_entries[i]
+            idx2, t2 = valid_entries[i + 1]
+            idx3, t3 = valid_entries[i + 2]
+            result = cls.match_plate_string(t1 + t2 + t3)
             if result:
+                result["matched_indices"] = [idx1, idx2, idx3]
                 return result
 
         # 4. Heuristic / fragmented match across tokens
-        return cls._heuristic_match(valid_tokens)
+        valid_tokens = [t for _, t in valid_entries]
+        heur = cls._heuristic_match(valid_tokens)
+        if heur:
+            heur["matched_indices"] = [idx for idx, _ in valid_entries]
+        return heur
 
     @classmethod
     def match_plate_string(cls, text: str) -> Optional[Dict[str, Any]]:
@@ -166,13 +175,25 @@ class KZPlateParser:
         if not s or len(s) < 4:
             return None
 
+        # Pattern A0: Special AST / KAZ with optional leading letter: e.g. A 001 KAZ, 455 AST
+        m_ast_pre = re.search(r"^([A-Z])(\d{3})(AST|KAZ)$", s)
+        if m_ast_pre:
+            r_let, d_part, suf = m_ast_pre.groups()
+            return {
+                "plate": f"{r_let} {d_part} {suf}",
+                "normalized": f"{r_let}{d_part}{suf}",
+                "format_type": "special_ast",
+                "region_code": "01",
+                "region_name": "Astana",
+                "is_valid": True,
+            }
+
         # Pattern A: Standard 2012+ Format: 3 digits + 2-3 letters + optional separator + 2 region digits
-        # e.g. 143ABA12, 143ABAI12, 429HUA12, 237BLMJ01, 047PFA02, 342AOH01
-        m_std = re.search(r"(\d{3})([A-Z]{2,3})[|/I!L1JJ\]\[]?([0-9ODQ]{2})", s)
+        # e.g. 143ABA12, 770LR02, 445AJE02, 342AOH01, 342A0H01
+        m_std = re.search(r"(\d{3})([A-Z]{2,3})[|/I!L1J\]\[]?([0-9ODQ]{2})", s)
         if m_std:
             d_part, l_part, r_raw = m_std.groups()
             r_part = fix_digits(r_raw)
-            # Ensure valid region or format
             region_name = KZ_REGIONS_2012.get(r_part, f"Region {r_part}")
             is_valid = r_part in KZ_REGIONS_2012
             fmt = "standard_2012" if len(l_part) == 3 else "legal_entity_2012"
@@ -184,6 +205,82 @@ class KZPlateParser:
                 "region_name": region_name,
                 "is_valid": is_valid,
             }
+
+        # Pattern A-ambig: 3 digits + 2-3 letters with OCR digit/letter confusion (e.g. 342A0H01 -> 342 AOH 01)
+        m_std_amb = re.fullmatch(r"(\d{3})([A-Z01258]{2,3})([0-9ODQ]{2})", s)
+        if m_std_amb:
+            d_part, l_raw, r_raw = m_std_amb.groups()
+            l_part = fix_letters(l_raw)
+            r_part = fix_digits(r_raw)
+            if l_part.isalpha() and r_part in KZ_REGIONS_2012:
+                fmt = "standard_2012" if len(l_part) == 3 else "legal_entity_2012"
+                return {
+                    "plate": f"{d_part} {l_part} {r_part}",
+                    "normalized": f"{d_part}{l_part}{r_part}",
+                    "format_type": fmt,
+                    "region_code": r_part,
+                    "region_name": KZ_REGIONS_2012[r_part],
+                    "is_valid": True,
+                }
+
+        # Pattern A2: Two-row merged 2012+ where region precedes letters (e.g. 23701LM -> 237 LM 01, 297102ACE -> 2971 ACE 02)
+        m_two_row = re.fullmatch(r"(\d{3,4})([0-9ODQ]{2})[|/I!L1\]\[]?([A-Z]{2,3})", s)
+        if m_two_row:
+            d_part, r_raw, l_part = m_two_row.groups()
+            r_part = fix_digits(r_raw)
+            if r_part in KZ_REGIONS_2012:
+                return {
+                    "plate": f"{d_part} {l_part} {r_part}",
+                    "normalized": f"{d_part}{l_part}{r_part}",
+                    "format_type": "standard_2012_multiline",
+                    "region_code": r_part,
+                    "region_name": KZ_REGIONS_2012[r_part],
+                    "is_valid": True,
+                }
+
+        # Pattern A3: 4-digit + 2-3 letters + 2-digit region (e.g. 2401 KB 01, 2971 ACE 02)
+        m_4d = re.fullmatch(r"(\d{4})([A-Z]{2,3})[|/!\]\[]?([0-9ODQ]{2})", s)
+        if m_4d:
+            d_part, l_part, r_raw = m_4d.groups()
+            r_part = fix_digits(r_raw)
+            if r_part in KZ_REGIONS_2012:
+                return {
+                    "plate": f"{d_part} {l_part} {r_part}",
+                    "normalized": f"{d_part}{l_part}{r_part}",
+                    "format_type": "special_4digit_2012",
+                    "region_code": r_part,
+                    "region_name": KZ_REGIONS_2012[r_part],
+                    "is_valid": True,
+                }
+
+        # Pattern A4: 2-digit + 3-letter + 2-digit region (e.g. 42 GHA 10) or 3-digit + 1-letter + 2-digit region (660 X 02)
+        m_2d = re.fullmatch(r"(\d{2})([A-Z]{3})([0-9ODQ]{2})", s)
+        if m_2d:
+            d_part, l_part, r_raw = m_2d.groups()
+            r_part = fix_digits(r_raw)
+            if r_part in KZ_REGIONS_2012:
+                return {
+                    "plate": f"{d_part} {l_part} {r_part}",
+                    "normalized": f"{d_part}{l_part}{r_part}",
+                    "format_type": "special_2digit_2012",
+                    "region_code": r_part,
+                    "region_name": KZ_REGIONS_2012[r_part],
+                    "is_valid": True,
+                }
+
+        m_1l = re.fullmatch(r"(\d{3})([A-Z])([0-9ODQ]{2})", s)
+        if m_1l:
+            d_part, l_part, r_raw = m_1l.groups()
+            r_part = fix_digits(r_raw)
+            if r_part in KZ_REGIONS_2012:
+                return {
+                    "plate": f"{d_part} {l_part} {r_part}",
+                    "normalized": f"{d_part}{l_part}{r_part}",
+                    "format_type": "special_1letter_2012",
+                    "region_code": r_part,
+                    "region_name": KZ_REGIONS_2012[r_part],
+                    "is_valid": True,
+                }
 
         # Pattern B: Special series AST / KAZ: e.g. 455 AST, 001 KAZ
         m_ast = re.search(r"(\d{3})(AST|KAZ|KZ)", s)
@@ -241,7 +338,20 @@ class KZPlateParser:
                 "is_valid": True,
             }
 
-        # Pattern F: Foreign Resident / Company: H, F, M + digits (e.g. H783497, H130110, F027702)
+        # Pattern F: Foreign Resident / Company: H, F, M + digits (e.g. H783497, H130110, F027702, F0277102, H0105O2)
+        m_for_reg = re.search(r"([HFM])(\d{4})[|/I!L1\]\[]?([0-9ODQ]{2})$", s)
+        if m_for_reg:
+            pfx, num, reg_raw = m_for_reg.groups()
+            reg = fix_digits(reg_raw)
+            return {
+                "plate": f"{pfx} {num} {reg}",
+                "normalized": f"{pfx}{num}{reg}",
+                "format_type": "foreign_or_joint_venture",
+                "region_code": reg,
+                "region_name": "Foreign Entity",
+                "is_valid": True,
+            }
+
         m_for = re.search(r"([HFM])(\d{4,6})([0-9]{2})?", s)
         if m_for:
             pfx, num, reg = m_for.groups()
@@ -256,10 +366,11 @@ class KZPlateParser:
                 "is_valid": True,
             }
 
-        # Pattern G: Trailer / Motorcycle / Transit: 4-6 digits + 2 letters (e.g. 2573 AD, 4330 AV, 8621 MK, 110391 AN)
-        m_spec = re.search(r"^(\d{4,6})([A-Z]{2})$", s)
+        # Pattern G: Trailer / Motorcycle / Transit: 4-6 digits + 2 letters (e.g. 2573 AD, 0007 AA, 8621 MK, 110391 AN)
+        m_spec = re.search(r"^([0-9O]{4}|\d{6})([A-Z]{2})$", s)
         if m_spec:
-            digits, letters = m_spec.groups()
+            digits_raw, letters = m_spec.groups()
+            digits = fix_digits(digits_raw)
             return {
                 "plate": f"{digits} {letters}",
                 "normalized": f"{digits}{letters}",
@@ -305,13 +416,13 @@ class KZPlateParser:
                 if res:
                     return res
 
-        # Check for 3 digits + 2-3 letters + 2 digits in separate tokens
+        # Check for 3-4 digits + 2-3 letters + 2 digits in separate tokens
         if len(digits_list) >= 2 and len(letters_list) >= 1:
             first_d = digits_list[0]
             second_d = digits_list[1]
             main_l = letters_list[0]
-            # Standard order: 237 + BLM + 01
-            if len(first_d) == 3 and len(main_l) in (2, 3) and len(second_d) == 2:
+            # Standard order: 237 + BLM + 01 or 2401 + KB + 01
+            if len(first_d) in (3, 4) and len(main_l) in (2, 3) and len(second_d) == 2:
                 r_code = second_d
                 return {
                     "plate": f"{first_d} {main_l} {r_code}",
@@ -321,6 +432,23 @@ class KZPlateParser:
                     "region_name": KZ_REGIONS_2012.get(r_code, f"Region {r_code}"),
                     "is_valid": r_code in KZ_REGIONS_2012,
                 }
+
+        # Check for 4 digits + split region/letters token (e.g. ['2971', 'O2IACE'] -> 2971 ACE 02)
+        if len(digits_list) == 1 and len(digits_list[0]) == 4 and len(clean_tokens) >= 2:
+            joined = "".join(clean_tokens)
+            m_split = re.fullmatch(r"(\d{4})([0-9ODQ]{2})[|/I!L1\]\[]?([A-Z]{2,3})", joined)
+            if m_split:
+                d_part, r_raw, l_part = m_split.groups()
+                r_part = fix_digits(r_raw)
+                if r_part in KZ_REGIONS_2012:
+                    return {
+                        "plate": f"{d_part} {l_part} {r_part}",
+                        "normalized": f"{d_part}{l_part}{r_part}",
+                        "format_type": "standard_2012_multiline",
+                        "region_code": r_part,
+                        "region_name": KZ_REGIONS_2012[r_part],
+                        "is_valid": True,
+                    }
 
         # Check for pre-2012 separated: ['A', '204', 'AK'] or ['A', '912', 'NZ']
         if len(letters_list) >= 2 and len(digits_list) >= 1:
