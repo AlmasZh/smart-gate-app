@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+dataset/
+scripts/
+test/
+*.json
+*.md
+image.png
+test_cv_model.py

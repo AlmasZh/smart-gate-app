@@ -21,9 +21,21 @@ def normalize_plate_key(plate_str: Optional[str]) -> str:
 class SmartGateController:
     """Smart Home Gate Access Controller."""
 
-    def __init__(self, config_path: Optional[str] = None):
+    def __init__(
+        self,
+        config_path: Optional[str] = None,
+        authorized_plates: Optional[List[Dict[str, Any]]] = None,
+    ):
         self.whitelist: Dict[str, Dict[str, Any]] = {}
-        if config_path and os.path.exists(config_path):
+        if authorized_plates is not None:
+            for item in authorized_plates:
+                self.add_authorized_plate(
+                    item.get("plate", ""),
+                    item.get("owner", "Authorized Vehicle"),
+                    item.get("role", "resident"),
+                    item.get("vehicle_label"),
+                )
+        elif config_path and os.path.exists(config_path):
             self.load_whitelist(config_path)
         else:
             # Default sample whitelist for private house demonstration
@@ -42,14 +54,21 @@ class SmartGateController:
         for v in default_vehicles:
             self.add_authorized_plate(v["plate"], v["owner"], v["role"])
 
-    def add_authorized_plate(self, plate: str, owner: str = "Authorized Vehicle", role: str = "resident") -> None:
+    def add_authorized_plate(
+        self,
+        plate: str,
+        owner: str = "Authorized Vehicle",
+        role: str = "resident",
+        vehicle_label: Optional[str] = None,
+    ) -> None:
         key = normalize_plate_key(plate)
         if key:
             self.whitelist[key] = {
                 "display_plate": plate,
                 "owner": owner,
                 "role": role,
-                "added_at": datetime.now().isoformat()
+                "vehicle_label": vehicle_label,
+                "added_at": datetime.now().isoformat(),
             }
 
     def remove_authorized_plate(self, plate: str) -> bool:
@@ -106,6 +125,7 @@ class SmartGateController:
                 "confidence": confidence,
                 "owner": vehicle_info["owner"],
                 "role": vehicle_info["role"],
+                "vehicle_label": vehicle_info.get("vehicle_label"),
                 "region": plate_result.get("region_name"),
                 "message": f"Welcome! Access granted for {vehicle_info['owner']} ({detected_plate}). Gate opening.",
                 "processing_time_ms": processing_time_ms

@@ -3,6 +3,7 @@ Kazakhstan License Plate Reader Pipeline.
 Combines PlateDetector, EasyOCR, and KZPlateParser.
 """
 
+import os
 import time
 from typing import Dict, Any, Optional, Union, List
 import cv2
@@ -16,10 +17,19 @@ from .kz_plate_parser import KZPlateParser
 class PlateReader:
     """Full-pipeline license plate recognition engine for smart gate automation."""
 
-    def __init__(self, languages: Optional[List[str]] = None, use_gpu: bool = False):
+    def __init__(
+        self,
+        languages: Optional[List[str]] = None,
+        use_gpu: bool = False,
+        model_storage_directory: Optional[str] = None,
+    ):
         if languages is None:
             languages = ["en"]
-        self.reader = easyocr.Reader(languages, gpu=use_gpu)
+        storage_dir = model_storage_directory or os.getenv("EASYOCR_MODULE_PATH") or None
+        reader_kwargs: Dict[str, Any] = {"gpu": use_gpu}
+        if storage_dir:
+            reader_kwargs["model_storage_directory"] = storage_dir
+        self.reader = easyocr.Reader(languages, **reader_kwargs)
         self.detector = PlateDetector(max_dimension=1024)
 
     def read_plate(self, image_input: Union[str, np.ndarray]) -> Dict[str, Any]:
@@ -40,6 +50,14 @@ class PlateReader:
                 }
         else:
             image = image_input
+
+        if image is None or getattr(image, "size", 0) == 0:
+            return {
+                "success": False,
+                "error": "Invalid or empty image.",
+                "plate": None,
+                "processing_time_ms": 0.0,
+            }
 
         # Step 1: Detect candidate regions + full image
         candidates = self.detector.extract_candidates(image)
