@@ -5,17 +5,22 @@ Web application for the **IoT-Based Smart Gate Automation System Integrating Com
 ## Structure
 
 - `backend/` — FastAPI + SQLAlchemy + PostgreSQL + Gemini 3.5 Flash-Lite AI helper (multi-stage Dockerfile)
-- `frontend/` — React + Vite + Tailwind CSS + Nginx proxy (multi-stage Dockerfile)
-- `docker-compose.yml` — Runs PostgreSQL, FastAPI backend, and React frontend
+- `frontend/` — React + Vite + Tailwind CSS + Nginx proxy (multi-stage Dockerfile), including `/test` CV upload page
+- `number-plate-cv-demo/` — FastAPI Computer Vision (OpenCV + EasyOCR + Kazakhstan plate parser) microservice
+- `docker-compose.yml` — Runs PostgreSQL, CV recognition service, FastAPI backend, and React frontend
 
 ## Quick Start with Docker
 
 1. Optional: copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `JWT_SECRET`.
-2. Build and start all services:
+2. Build and start all services with one command:
    ```bash
-   docker compose up --build
+   docker compose up
    ```
-3. Open `http://localhost` in your browser (API docs available at `http://localhost:8000/docs`).
+3. Open `http://localhost` in your browser (Backend docs at `http://localhost:8000/docs`, CV service docs at `http://localhost:8001/docs`).
+
+## Computer Vision (CV) Service & `/test` Page
+
+- Visit `/test` in the web app to upload a vehicle/plate image in memory. The backend forwards the image (without storing it) along with your household's active plates to the `cv-service` (`POST /recognize`) and returns whether access would be granted.
 
 ## Future Computer Vision (CV) Service Integration
 
