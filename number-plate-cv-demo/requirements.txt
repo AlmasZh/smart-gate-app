@@ -4,3 +4,5 @@ python-multipart>=0.0.20
 numpy>=1.26.0
 opencv-python-headless>=4.10.0
 easyocr>=1.7.2
+open-image-models[onnx]>=0.4.0
+fast-plate-ocr>=0.2.8

@@ -1,4 +1,4 @@
-# Stage 1: Build virtual environment, install CPU PyTorch/EasyOCR, and pre-download models
+# Stage 1: Build virtual environment, install CPU PyTorch/EasyOCR/ONNX ALPR models, and pre-download weights
 FROM python:3.12-slim AS builder
 
 WORKDIR /build
@@ -10,8 +10,15 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir -r requirements.txt && \
-    mkdir -p /opt/easyocr && \
-    python -c "import easyocr; easyocr.Reader(['en'], gpu=False, model_storage_directory='/opt/easyocr', verbose=False)"
+    pip uninstall -y opencv-python || true && \
+    pip install --no-cache-dir --force-reinstall --no-deps "opencv-python-headless>=4.10.0"
+
+RUN mkdir -p /opt/easyocr && \
+    for i in 1 2 3; do \
+        python -c "import easyocr; easyocr.Reader(['en'], gpu=False, model_storage_directory='/opt/easyocr', verbose=False)" && break || sleep 3; \
+    done
+
+RUN python -c "from open_image_models import create_detector; from fast_plate_ocr import LicensePlateRecognizer; create_detector('yolo-v9-s-608-license-plate-end2end'); LicensePlateRecognizer('cct-s-v1-global-model')"
 
 # Stage 2: Minimal runtime image
 FROM python:3.12-slim AS runtime
@@ -27,13 +34,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN adduser --disabled-password --gecos "" appuser
+
 COPY --from=builder /opt/venv /opt/venv
 COPY --from=builder /opt/easyocr /opt/easyocr
+COPY --from=builder /root/.cache /home/appuser/.cache
 COPY smart_gate ./smart_gate
 COPY service.py ./service.py
 
-RUN adduser --disabled-password --gecos "" appuser && \
-    chown -R appuser:appuser /app /opt/easyocr
+RUN chown -R appuser:appuser /app /opt/easyocr /home/appuser/.cache
 USER appuser
 
 EXPOSE 8001
