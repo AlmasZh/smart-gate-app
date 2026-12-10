@@ -198,3 +198,107 @@ def test_full_smart_gate_flow(monkeypatch):
         )
         assert r.status_code == 200
         assert r.json()["suggested_route"] == "/plates"
+
+
+def test_cv_image_endpoint_stateless(monkeypatch):
+    import json as json_mod
+    from app.routers import gate as gate_router
+
+    captured = {}
+
+    class FakeResponse:
+        def __init__(self, payload):
+            self.status_code = 200
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+    class FakeAsyncClient:
+        def __init__(self, timeout=None):
+            captured["timeout"] = timeout
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def post(self, url, files=None, data=None):
+            captured["url"] = url
+            captured["files"] = files
+            captured["data"] = data
+            whitelist = json_mod.loads(data["whitelist"])
+            is_allowed = any(item["plate"] == "123 ABC 02" for item in whitelist)
+            if is_allowed:
+                return FakeResponse({
+                    "success": True,
+                    "access_granted": True,
+                    "status": "ACCESS_GRANTED",
+                    "relay_signal": 1,
+                    "plate": "123 ABC 02",
+                    "region_name": "Almaty",
+                    "format_type": "standard_2012",
+                    "vehicle_label": "White Toyota Camry",
+                    "owner": "Almas",
+                    "confidence": 0.96,
+                    "processing_time_ms": 120.0,
+                })
+            return FakeResponse({
+                "success": True,
+                "access_granted": False,
+                "status": "ACCESS_DENIED",
+                "relay_signal": 0,
+                "plate": "999 ZZZ 01",
+                "region_name": "Astana",
+                "confidence": 0.91,
+                "processing_time_ms": 115.0,
+            })
+
+    monkeypatch.setattr(gate_router.httpx, "AsyncClient", FakeAsyncClient)
+
+    with TestClient(app) as client:
+        r = client.post(
+            "/api/auth/register",
+            json={
+                "full_name": "Test User",
+                "house_name": "Test House",
+                "email": "testcv@example.com",
+                "password": "password123",
+            },
+        )
+        assert r.status_code == 201
+        headers = {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+        # Register 123 ABC 02
+        r = client.post(
+            "/api/plates",
+            headers=headers,
+            json={"plate_number": "123abc02", "vehicle_label": "White Toyota Camry"},
+        )
+        assert r.status_code == 201
+
+        logs_before = client.get("/api/logs", headers=headers).json()
+
+        # Upload a test image -> should be granted and NOT create an access log
+        r = client.post(
+            "/api/gate/test-image",
+            headers=headers,
+            files={"file": ("car.jpg", b"fake-jpeg-bytes", "image/jpeg")},
+        )
+        assert r.status_code == 200
+        body = r.json()
+        assert body["access_granted"] is True
+        assert body["plate_detected"] == "123 ABC 02"
+        assert "Access is given!" in body["message"]
+
+        logs_after = client.get("/api/logs", headers=headers).json()
+        assert len(logs_after) == len(logs_before)
+
+        # Reject non-image uploads
+        r = client.post(
+            "/api/gate/test-image",
+            headers=headers,
+            files={"file": ("notes.txt", b"hello", "text/plain")},
+        )
+        assert r.status_code == 400

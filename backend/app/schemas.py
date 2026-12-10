@@ -128,6 +128,20 @@ class CVGateEventResponse(BaseModel):
     message: str
 
 
+class CVTestResponse(BaseModel):
+    access_granted: bool
+    status: str
+    relay_signal: int
+    plate_detected: Optional[str] = None
+    region_name: Optional[str] = None
+    format_type: Optional[str] = None
+    vehicle_label: Optional[str] = None
+    owner_name: Optional[str] = None
+    confidence: float = 0.0
+    processing_time_ms: float = 0.0
+    message: str
+
+
 # --- Access Logs ---
 class AccessLogResponse(BaseModel):
     id: int

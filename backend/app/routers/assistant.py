@@ -24,6 +24,7 @@ Website pages:
 - Number Plates (`/plates`): Form to register Kazakhstan vehicle license plates (supports 2012+ standard like `123 ABC 02`, corporate `123 AB 02`, pre-2012 `A 553 ZYM`, etc.) with automatic KZ region detection (`01` Astana, `02` Almaty, `17` Shymkent, etc.). Registered active plates will be recognized automatically when the Computer Vision camera service is connected.
 - Access Logs (`/logs`): Monitor gate activity—see exact timestamp, who opened the gate, which car/plate was used, and whether it came from the Admin button, CV camera, or GPS.
 - Family Members (`/family`): View household members and add a new family member (name, email, password) so they can log in and control the gate too.
+- CV Test (`/test`): Upload a car or license plate photo to test Computer Vision recognition and gate access evaluation without storing the image or creating a log entry.
 
 Keep answers short (2-4 sentences), clear, and practical."""
 
@@ -31,6 +32,8 @@ Keep answers short (2-4 sentences), clear, and practical."""
 def _infer_navigation(text: str) -> tuple[Optional[str], Optional[str]]:
     """Suggest a single clear navigation target based on the user's question."""
     q = text.lower()
+    if any(w in q for w in ["test", "upload", "photo", "image", "camera", "cv", "recogni"]):
+        return "/test", "Go to CV Test"
     if any(w in q for w in ["plate", "number", "car", "vehicle", "kazakhstan", "kz", "region"]):
         return "/plates", "Go to Number Plates"
     if any(w in q for w in ["log", "history", "monitor", "who", "when", "time", "access"]):
@@ -45,6 +48,11 @@ def _infer_navigation(text: str) -> tuple[Optional[str], Optional[str]]:
 def _fallback_reply(message: str) -> str:
     """Provide helpful built-in guidance if Gemini API key is not configured or unreachable."""
     q = message.lower()
+    if any(w in q for w in ["test", "upload", "photo", "image", "camera", "cv", "recogni"]):
+        return (
+            "Open the CV Test page (/test) to upload a photo of a car or license plate. "
+            "The backend forwards it to the Computer Vision service without storing anything and tells you whether access would be granted."
+        )
     if any(w in q for w in ["plate", "car", "vehicle", "kz", "kazakhstan"]):
         return (
             "You can add Kazakhstan car plates on the Number Plates page. "

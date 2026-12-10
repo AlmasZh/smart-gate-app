@@ -27,6 +27,8 @@ class Settings(BaseSettings):
 
     # Optional API key for the external CV / Raspberry Pi service
     CV_API_KEY: str = ""
+    CV_SERVICE_URL: str = "http://cv-service:8001"
+    CV_SERVICE_TIMEOUT_SECONDS: float = 30.0
 
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://localhost"
 

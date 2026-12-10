@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
+import json
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile, status
+import httpx
 from sqlalchemy.orm import Session
 
 from app.auth import get_current_user
@@ -13,9 +15,13 @@ from app.schemas import (
     AccessLogResponse,
     CVGateEventRequest,
     CVGateEventResponse,
+    CVTestResponse,
     GateOpenRequest,
     GateStatusResponse,
 )
+
+MAX_TEST_IMAGE_BYTES = 15 * 1024 * 1024
+ALLOWED_IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
 
 router = APIRouter(prefix="/api/gate", tags=["gate"])
 
@@ -183,4 +189,120 @@ def cv_camera_event(
         region_name=region_name,
         vehicle_label=None,
         message=f"Access denied for unregistered plate {normalized}.",
+    )
+
+
+@router.get("/cv-health")
+async def cv_service_health(current_user: User = Depends(get_current_user)):
+    """Check whether the external Computer Vision (ALPR) service is reachable."""
+    cv_url = f"{settings.CV_SERVICE_URL.rstrip('/')}/health"
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            resp = await client.get(cv_url)
+            resp.raise_for_status()
+            data = resp.json()
+            return {"reachable": True, **data}
+    except Exception as exc:
+        return {"reachable": False, "status": "unavailable", "detail": str(exc)}
+
+
+@router.post("/test-image", response_model=CVTestResponse)
+async def test_plate_image(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Forward an uploaded image in memory to the CV service without storing anything."""
+    filename = (file.filename or "upload.jpg").lower()
+    content_type = (file.content_type or "").lower()
+    if not content_type.startswith("image/") and not filename.endswith(ALLOWED_IMAGE_EXTENSIONS):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please upload a valid image file (JPG, PNG, WEBP, or BMP).",
+        )
+
+    image_bytes = await file.read()
+    if not image_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded image file is empty.",
+        )
+    if len(image_bytes) > MAX_TEST_IMAGE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="Image size must not exceed 15 MB.",
+        )
+
+    active_plates = (
+        db.query(LicensePlate)
+        .filter(
+            LicensePlate.household_id == current_user.household_id,
+            LicensePlate.is_active.is_(True),
+        )
+        .all()
+    )
+
+    whitelist_payload = [
+        {
+            "plate": plate.plate_number,
+            "owner": plate.owner_name or "Registered Owner",
+            "vehicle_label": plate.vehicle_label,
+            "role": "resident",
+        }
+        for plate in active_plates
+    ]
+
+    cv_url = f"{settings.CV_SERVICE_URL.rstrip('/')}/recognize"
+    try:
+        async with httpx.AsyncClient(timeout=settings.CV_SERVICE_TIMEOUT_SECONDS) as client:
+            resp = await client.post(
+                cv_url,
+                files={"file": (file.filename or "plate.jpg", image_bytes, file.content_type or "image/jpeg")},
+                data={"whitelist": json.dumps(whitelist_payload)},
+            )
+    except httpx.RequestError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"CV recognition service is unreachable: {exc}",
+        ) from exc
+
+    if resp.status_code >= 400:
+        detail = "CV recognition service failed to process the image."
+        try:
+            err_body = resp.json()
+            if isinstance(err_body, dict) and err_body.get("detail"):
+                detail = str(err_body["detail"])
+        except Exception:
+            pass
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST if resp.status_code < 500 else status.HTTP_502_BAD_GATEWAY,
+            detail=detail,
+        )
+
+    cv_data = resp.json()
+    access_granted = bool(cv_data.get("access_granted", False))
+    plate_detected = cv_data.get("plate")
+    cv_status = cv_data.get("status") or ("ACCESS_GRANTED" if access_granted else "ACCESS_DENIED")
+    vehicle_label = cv_data.get("vehicle_label")
+    owner_name = cv_data.get("owner") if access_granted else None
+
+    if access_granted and plate_detected:
+        message = f"Access is given! Opening gate (test)... Recognized plate {plate_detected}."
+    elif plate_detected:
+        message = f"Access denied. Plate {plate_detected} is not in your household's active Number Plates list."
+    else:
+        message = "Access denied. No valid Kazakhstan license plate was detected in the image."
+
+    return CVTestResponse(
+        access_granted=access_granted,
+        status=cv_status,
+        relay_signal=int(cv_data.get("relay_signal", 1 if access_granted else 0)),
+        plate_detected=plate_detected,
+        region_name=cv_data.get("region_name"),
+        format_type=cv_data.get("format_type"),
+        vehicle_label=vehicle_label,
+        owner_name=owner_name,
+        confidence=float(cv_data.get("confidence", 0.0) or 0.0),
+        processing_time_ms=float(cv_data.get("processing_time_ms", 0.0) or 0.0),
+        message=message,
     )
