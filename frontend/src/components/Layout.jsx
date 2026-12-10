@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Home,
   LogOut,
+  ScanLine,
   Shield,
   ShieldCheck,
   ShieldOff,
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
   { to: "/", label: "Dashboard", icon: Home, end: true },
   { to: "/plates", label: "Number Plates", icon: Car },
   { to: "/logs", label: "Access Logs", icon: ClipboardList },
+  { to: "/test", label: "Test", icon: ScanLine },
   { to: "/family", label: "Family Members", icon: Users },
 ];
 

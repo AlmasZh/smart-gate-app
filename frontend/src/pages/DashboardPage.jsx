@@ -198,18 +198,21 @@ export default function DashboardPage() {
           </div>
         </Link>
 
-        <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5">
+        <Link
+          to="/test"
+          className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-300"
+        >
           <div>
             <p className="text-xs font-medium text-slate-500">CV Service Status</p>
             <p className="mt-1 text-sm font-semibold text-slate-800">
-              Ready for Integration
+              Connected — Test CV
             </p>
-            <p className="text-[11px] text-slate-400">POST /api/gate/cv-event</p>
+            <p className="text-[11px] text-emerald-700">Upload an image on /test &rarr;</p>
           </div>
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
             <DoorClosed className="h-5 w-5" />
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* Recent Activity */}

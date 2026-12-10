@@ -7,6 +7,7 @@ import DashboardPage from "./pages/DashboardPage";
 import FamilyPage from "./pages/FamilyPage";
 import LogsPage from "./pages/LogsPage";
 import PlatesPage from "./pages/PlatesPage";
+import TestPage from "./pages/TestPage";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/plates" element={<PlatesPage />} />
           <Route path="/logs" element={<LogsPage />} />
+          <Route path="/test" element={<TestPage />} />
           <Route path="/family" element={<FamilyPage currentUser={user} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
