@@ -16,9 +16,8 @@ This folder turns the course project into a complete ML final submission:
 
 ## Team (Group IT1-2307)
 
-- **Bakdaulet Berdibek** (leader) — coordination, problem definition & metrics, architecture, backend GPS endpoint, Stage 2 docx, presentation
-- **Almas Zhakanov** — real 50-image dataset & baseline analysis, plate detection/segmentation, end-to-end CNN evaluation
-- **Nurtay Tolymbek** — CV & GPS EDA, classical ML (HOG + LogReg / LinearSVM / KNN / RF), GPS simulation & features, model export, backend verification
+- **Bakdaulet Berdibek** (leader) — coordination, problem definition & metrics, architecture, real dataset & baseline analysis, backend GPS endpoint, Stage 2 docx, presentation
+- **Nurtay Tolymbek** — CV & GPS EDA, classical ML (HOG + LogReg / LinearSVM / KNN / RF), GPS simulation & features, plate detection/segmentation & end-to-end evaluation, model export & backend tests
 - **Erasyl Kozmet** — PyTorch CNN & MLP, optimizer × learning-rate study, metrics/confusion/error analysis, figures & report
 
 ## Key Results
@@ -96,4 +95,4 @@ cd ~/smart-gate-app/backend
 ## Notes
 
 - Teacher's Stage 2 requires the Word file to be shared via OneDrive URL with `z.momynkulov@iitu.edu.kz` — upload `docs/Stage2_Topic_Definition.docx` and use the sharing steps from the teacher's document.
-- The teacher's group sheet allows up to 3 people; the team list here has 4 members (as provided by the group). Check this with the instructor before submitting the group sheet.
+- Group has 3 members (leader + 2), matching the teacher's limit of up to 3 people.

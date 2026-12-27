@@ -39,10 +39,9 @@ from common import (
 )
 
 TEAM = [
-    ("Bakdaulet Berdibek", "Group leader", "Coordination, problem definition, architecture & integration, presentation, defense"),
-    ("Almas Zhakanov", "Member", "Real KZ plate dataset curation, baseline analysis, plate detection/segmentation, end-to-end evaluation"),
-    ("Nurtay Tolymbek", "Member", "EDA (CV & GPS), classical ML experiments, GPS simulation & features, backend GPS endpoint"),
-    ("Erasyl Kozmet", "Member", "PyTorch CNN/MLP training, optimizer & learning-rate study, metrics comparison, report figures"),
+    ("Bakdaulet Berdibek", "Group leader", "Coordination, problem definition & metrics, architecture & integration, real KZ dataset curation & baseline analysis, backend GPS endpoint, Stage 2 docx, presentation"),
+    ("Nurtay Tolymbek", "Member", "CV & GPS EDA, classical ML experiments (HOG + LogReg/LinearSVM/KNN/RF), GPS simulation & features, plate detection/segmentation & end-to-end evaluation, model export & backend tests"),
+    ("Erasyl Kozmet", "Member", "PyTorch CNN/MLP training, optimizer & learning-rate study, metrics comparison, figures & final report"),
 ]
 GROUP = "IT1-2307"
 TOPIC = "IoT-Based Smart Gate Automation System Integrating Computer Vision and GPS Location"
@@ -923,21 +922,19 @@ def build_final_report_docx(m: Dict[str, Any]) -> Path:
     # ---- 8 contributions -------------------------------------------
     _h(doc, "8. Individual Contributions and Defense Guide", 1)
     _table(doc, ["Member", "Contribution in this remake", "Key files to defend"], [
-        ["Bakdaulet Berdibek (leader)", "Project coordination, problem definition & target metrics, system architecture, integration of GPS endpoint, Stage 2 docx, presentation.",
-         "docs/Stage2_Topic_Definition.docx, backend/app/routers/gps.py, app/gps_geofence.py, architecture.png"],
-        ["Almas Zhakanov", "Real 50-image dataset curation & baseline analysis, plate detector/segmentation and end-to-end evaluation of the CNN reader on real images.",
-         "cv_real_eval.py, outputs/tables/cv_real_eval_details.csv, baseline EDA figures, number-plate-cv-demo/"],
-        ["Nurtay Tolymbek", "EDA for CV and GPS, classical ML experiments (HOG + LogReg/LinearSVM/KNN/RF), GPS trip simulation & feature engineering, backend model export/verification.",
-         "cv_eda.py, gps_eda.py, cv_classical_ml.py, gps_simulate.py, app/gps_geofence.py, app/ml/gps_mlp_model.json"],
+        ["Bakdaulet Berdibek (leader)", "Project coordination, problem definition & target metrics, system architecture, real 50-image dataset curation & baseline analysis, GPS endpoint integration, Stage 2 docx, presentation.",
+         "docs/Stage2_Topic_Definition.docx, backend/app/routers/gps.py, app/gps_geofence.py, architecture.png, baseline EDA figures"],
+        ["Nurtay Tolymbek", "EDA for CV and GPS, classical ML experiments (HOG + LogReg/LinearSVM/KNN/RF), GPS trip simulation & feature engineering, plate detection/segmentation & end-to-end real-image evaluation, backend model export/verification.",
+         "cv_eda.py, gps_eda.py, cv_classical_ml.py, gps_simulate.py, cv_real_eval.py, app/gps_geofence.py, app/ml/gps_mlp_model.json"],
         ["Erasyl Kozmet", "Deep learning models (CNN/MLP), optimizer × learning-rate grid, metrics, confusion/error analysis, figures and final report assembly.",
          "cv_deep_learning.py, gps_models.py, cv_dl_metrics.json, gps_model_metrics.json, outputs/figures/"],
     ], widths_cm=[3.1, 7.0, 6.5], font_size=8.3)
-    _p(doc, "Likely individual defense questions: (leader) Why these target metrics and how was the architecture integrated? What does "
-            "the endpoint return and when does it open the gate? (Almas) Why is the real dataset 50 images and what are its limitations? "
-            "How were plates segmented and why do two-row plates fail? (Nurtay) Explain HOG features, why LogReg/HOG works, what features "
-            "the GPS model uses and why the 50 m rule fails; how is the model exported to pure Python? (Erasyl) Explain the CNN "
-            "architecture, why Adam lr=0.01 won, what happens at too-large/small learning rates, and how confusion matrices/permutation "
-            "importance are interpreted.", size=9.5)
+    _p(doc, "Likely individual defense questions: (Bakdaulet) Why these target metrics and how was the architecture integrated? What does "
+            "the endpoint return and when does it open the gate? Why is the real dataset 50 images and what are its limitations? "
+            "(Nurtay) Explain HOG features, why LogReg/HOG works, what features the GPS model uses and why the 50 m rule fails; how were "
+            "plates segmented and why do two-row plates fail; how is the model exported to pure Python? (Erasyl) Explain the CNN "
+            "architecture, why Adam lr=0.001 won in CV vs lr=0.01 in GPS, what happens at too-large/small learning rates, and how "
+            "confusion matrices/permutation importance are interpreted.", size=9.5)
 
     # ---- 9 reproducibility -----------------------------------------
     _h(doc, "9. Reproducibility", 1)
@@ -1183,7 +1180,7 @@ def build_presentation(m: Dict[str, Any]) -> Path:
              "EDA  ·  Classical ML vs Neural Networks  ·  Optimizer & Learning-Rate Study  ·  Live Backend Integration",
              size=15, color=PptRGB(0xCB, 0xD5, 0xE1))
     _textbox(s, PptInches(0.75), PptInches(4.25), PptInches(11.8), PptInches(1.0),
-             "Group IT1-2307   |   Bakdaulet Berdibek (leader)  ·  Almas Zhakanov  ·  Nurtay Tolymbek  ·  Erasyl Kozmet",
+             "Group IT1-2307   |   Bakdaulet Berdibek (leader)  ·  Nurtay Tolymbek  ·  Erasyl Kozmet",
              size=14, bold=True, color=PptRGB(0x99, 0xF6, 0xE4))
     _textbox(s, PptInches(0.75), PptInches(5.85), PptInches(11.8), PptInches(0.5), "December 2026  ·  Repository: almaszh/smart-gate-app (main branch)",
              size=11, color=PptRGB(0x94, 0xA3, 0xB8))
@@ -1515,9 +1512,8 @@ def build_presentation(m: Dict[str, Any]) -> Path:
     rows = [[name, role, work] for name, role, work in TEAM]
     # shorten work for slide
     short = {
-        "Bakdaulet Berdibek": "Leader: coordination, problem & metrics, architecture, backend GPS endpoint, Stage 2 docx, presentation",
-        "Almas Zhakanov": "Real 50-image dataset & baseline analysis, plate detection/segmentation, end-to-end CNN evaluation",
-        "Nurtay Tolymbek": "CV & GPS EDA, classical ML (HOG + LogReg/SVM/KNN/RF), GPS simulation & features, model export + backend tests",
+        "Bakdaulet Berdibek": "Leader: coordination, problem & metrics, architecture, real dataset & baseline analysis, backend GPS endpoint, Stage 2 docx, presentation",
+        "Nurtay Tolymbek": "CV & GPS EDA, classical ML (HOG + LogReg/SVM/KNN/RF), GPS simulation & features, plate detection/segmentation & end-to-end evaluation, model export + tests",
         "Erasyl Kozmet": "PyTorch CNN & MLP, optimizer × LR study, metrics/confusion/error analysis, figures & report assembly",
     }
     rows = [[n, r, short[n]] for n, r, _ in TEAM]
