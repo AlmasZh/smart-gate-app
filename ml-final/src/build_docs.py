@@ -1185,7 +1185,7 @@ def build_presentation(m: Dict[str, Any]) -> Path:
     _textbox(s, PptInches(0.75), PptInches(4.25), PptInches(11.8), PptInches(1.0),
              "Group IT1-2307   |   Bakdaulet Berdibek (leader)  ·  Almas Zhakanov  ·  Nurtay Tolymbek  ·  Erasyl Kozmet",
              size=14, bold=True, color=PptRGB(0x99, 0xF6, 0xE4))
-    _textbox(s, PptInches(0.75), PptInches(5.85), PptInches(11.8), PptInches(0.5), "December 2026  ·  Repository: almaszh/smart-gate-app (branch ml-final)",
+    _textbox(s, PptInches(0.75), PptInches(5.85), PptInches(11.8), PptInches(0.5), "December 2026  ·  Repository: almaszh/smart-gate-app (main branch)",
              size=11, color=PptRGB(0x94, 0xA3, 0xB8))
     _notes(s, "Introduce the team and topic. One sentence: we remade our smart-gate web app into an ML final project with two trained decision modules (KZ license plate recognition and GPS approach detection), full EDA, classical ML vs neural network comparison and optimizer/learning-rate study. Keep 30 seconds.")
 
