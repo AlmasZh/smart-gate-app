@@ -142,6 +142,35 @@ class CVTestResponse(BaseModel):
     message: str
 
 
+# --- GPS Geofence ML trigger ---
+class GPSFix(BaseModel):
+    lat: float = Field(..., ge=-90.0, le=90.0)
+    lon: float = Field(..., ge=-180.0, le=180.0)
+    speed_kmh: float = Field(default=0.0, ge=0.0, le=250.0)
+    heading_deg: float = Field(default=0.0, ge=0.0, le=360.0)
+    accuracy_m: float = Field(default=8.0, gt=0.0, le=200.0)
+    dt_s: float = Field(default=1.0, gt=0.0, le=60.0)
+
+
+class GPSGateEventRequest(BaseModel):
+    fix: GPSFix
+    history: list[GPSFix] = Field(default_factory=list, max_length=120)
+    household_id: Optional[int] = None
+    auto_open: bool = True
+
+
+class GPSGateEventResponse(BaseModel):
+    should_trigger: bool
+    trigger_probability: float
+    threshold: float
+    action: str
+    relay_signal: int
+    distance_m: float
+    speed_kmh: float
+    model: str
+    message: str
+
+
 # --- Access Logs ---
 class AccessLogResponse(BaseModel):
     id: int

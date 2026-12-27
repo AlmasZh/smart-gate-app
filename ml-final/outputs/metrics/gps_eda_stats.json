@@ -1,0 +1,89 @@
+{
+  "n_rows": 20827,
+  "n_trips": 420,
+  "missing_values": {},
+  "positive_rate": 0.1185,
+  "per_type": {
+    "abort": {
+      "fixes": 2804,
+      "positives": 0,
+      "min_distance_mean": 70.6,
+      "speed_mean": 41.8
+    },
+    "approach": {
+      "fixes": 7202,
+      "positives": 2467,
+      "min_distance_mean": 3.5,
+      "speed_mean": 29.8
+    },
+    "leave": {
+      "fixes": 2157,
+      "positives": 0,
+      "min_distance_mean": 12.6,
+      "speed_mean": 35.1
+    },
+    "parked": {
+      "fixes": 2385,
+      "positives": 0,
+      "min_distance_mean": 47.7,
+      "speed_mean": 1.5
+    },
+    "pass_by": {
+      "fixes": 6279,
+      "positives": 0,
+      "min_distance_mean": 65.6,
+      "speed_mean": 42.9
+    }
+  },
+  "correlation_with_target": {
+    "speed_kmh": -0.473,
+    "speed_mean_5": -0.441,
+    "distance_drop_total_m": 0.435,
+    "distance_m": -0.432,
+    "dist_mean_5": -0.424,
+    "dist_std_5": -0.357,
+    "cross_track_m": -0.339,
+    "min_distance_so_far_m": -0.305,
+    "in_zone_time_s": 0.298,
+    "heading_align_mean_5": 0.284,
+    "heading_alignment": 0.274,
+    "speed_delta_kmh": -0.12,
+    "accel_ms2": -0.119,
+    "distance_ratio_to_start": -0.119,
+    "stopped_time_s": -0.109,
+    "dist_slope_5_ms": -0.049,
+    "closing_speed_ms": 0.037,
+    "closing_speed_kmh": 0.037,
+    "dt_s": 0.03,
+    "along_track_m": -0.019,
+    "accuracy_m": 0.001,
+    "has_fix_gap": NaN
+  },
+  "naive_rule_50m_by_type": {
+    "abort": {
+      "fixes_in_50m": 0,
+      "false_positives": 0,
+      "positives_in_50m": 0
+    },
+    "approach": {
+      "fixes_in_50m": 2585,
+      "false_positives": 138,
+      "positives_in_50m": 2447
+    },
+    "leave": {
+      "fixes_in_50m": 378,
+      "false_positives": 378,
+      "positives_in_50m": 0
+    },
+    "parked": {
+      "fixes_in_50m": 1194,
+      "false_positives": 1194,
+      "positives_in_50m": 0
+    },
+    "pass_by": {
+      "fixes_in_50m": 248,
+      "false_positives": 248,
+      "positives_in_50m": 0
+    }
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "feature_columns": [
+    "distance_m",
+    "accuracy_m",
+    "speed_kmh",
+    "heading_alignment",
+    "cross_track_m",
+    "along_track_m",
+    "closing_speed_ms",
+    "closing_speed_kmh",
+    "speed_delta_kmh",
+    "accel_ms2",
+    "dist_mean_5",
+    "dist_std_5",
+    "dist_slope_5_ms",
+    "speed_mean_5",
+    "heading_align_mean_5",
+    "min_distance_so_far_m",
+    "distance_drop_total_m",
+    "distance_ratio_to_start",
+    "in_zone_time_s",
+    "stopped_time_s",
+    "dt_s",
+    "has_fix_gap"
+  ],
+  "mlp_best_config": {
+    "optimizer": "Adam",
+    "learning_rate": 0.01
+  },
+  "mlp_grid": [
+    {
+      "optimizer": "Adam",
+      "lr": 0.01,
+      "epochs": 25,
+      "best_epoch": 20,
+      "best_val_f1": 0.9821,
+      "test_f1": 0.9785,
+      "test_acc": 0.9952,
+      "test_roc_auc": 0.9998,
+      "time_s": 7.21,
+      "diverged": false
+    },
+    {
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "epochs": 25,
+      "best_epoch": 16,
+      "best_val_f1": 0.976,
+      "test_f1": 0.9709,
+      "test_acc": 0.9935,
+      "test_roc_auc": 0.9999,
+      "time_s": 7.651,
+      "diverged": false
+    },
+    {
+      "optimizer": "Adam",
+      "lr": 0.0001,
+      "epochs": 25,
+      "best_epoch": 25,
+      "best_val_f1": 0.9198,
+      "test_f1": 0.8926,
+      "test_acc": 0.9735,
+      "test_roc_auc": 0.9995,
+      "time_s": 22.837,
+      "diverged": false
+    },
+    {
+      "optimizer": "SGD",
+      "lr": 0.01,
+      "epochs": 25,
+      "best_epoch": 24,
+      "best_val_f1": 0.9747,
+      "test_f1": 0.9671,
+      "test_acc": 0.9926,
+      "test_roc_auc": 0.9998,
+      "time_s": 4.942,
+      "diverged": false
+    },
+    {
+      "optimizer": "SGD",
+      "lr": 0.001,
+      "epochs": 25,
+      "best_epoch": 24,
+      "best_val_f1": 0.9067,
+      "test_f1": 0.8789,
+      "test_acc": 0.9697,
+      "test_roc_auc": 0.9995,
+      "time_s": 5.367,
+      "diverged": false
+    },
+    {
+      "optimizer": "SGD",
+      "lr": 0.0001,
+      "epochs": 25,
+      "best_epoch": 7,
+      "best_val_f1": 0.7407,
+      "test_f1": 0.7194,
+      "test_acc": 0.925,
+      "test_roc_auc": 0.9717,
+      "time_s": 6.504,
+      "diverged": false
+    },
+    {
+      "optimizer": "RMSprop",
+      "lr": 0.01,
+      "epochs": 25,
+      "best_epoch": 9,
+      "best_val_f1": 0.9803,
+      "test_f1": 0.9836,
+      "test_acc": 0.9964,
+      "test_roc_auc": 0.9999,
+      "time_s": 5.738,
+      "diverged": false
+    },
+    {
+      "optimizer": "RMSprop",
+      "lr": 0.001,
+      "epochs": 25,
+      "best_epoch": 22,
+      "best_val_f1": 0.9772,
+      "test_f1": 0.9747,
+      "test_acc": 0.9943,
+      "test_roc_auc": 0.9999,
+      "time_s": 4.823,
+      "diverged": false
+    },
+    {
+      "optimizer": "RMSprop",
+      "lr": 0.0001,
+      "epochs": 25,
+      "best_epoch": 22,
+      "best_val_f1": 0.9332,
+      "test_f1": 0.9046,
+      "test_acc": 0.9768,
+      "test_roc_auc": 0.9995,
+      "time_s": 4.681,
+      "diverged": false
+    }
+  ],
+  "validation_f1_by_model": {
+    "Logistic Regression": 0.9772,
+    "Random Forest": 0.9845,
+    "HistGradientBoosting": 0.9834,
+    "RBF SVM": 0.9461,
+    "Naive rule (distance ≤ 50 m)": 0.7449,
+    "MLP (Adam, lr=0.01)": 0.9821
+  },
+  "best_model_by_val_f1": "Random Forest",
+  "model_results": {
+    "Naive rule (distance ≤ 50 m)": {
+      "accuracy": 0.9009223445403154,
+      "precision": 0.5266187050359712,
+      "recall": 0.9891891891891892,
+      "f1": 0.6873239436619718,
+      "specificity": 0.8900033433634236,
+      "false_positive_rate": 0.1099966566365764,
+      "false_negative_rate": 0.010810810810810811,
+      "tp": 366,
+      "fp": 329,
+      "tn": 2662,
+      "fn": 4,
+      "roc_auc": 0.9833997487959374,
+      "pr_auc": 0.8803541147235738,
+      "model": "Naive rule (distance ≤ 50 m)",
+      "family": "Rule baseline",
+      "train_time_s": 0.0,
+      "single_inference_ms": 0.002
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9940493900624814,
+      "precision": 0.9510309278350515,
+      "recall": 0.9972972972972973,
+      "f1": 0.9736147757255936,
+      "specificity": 0.9936476094951521,
+      "false_positive_rate": 0.006352390504847877,
+      "false_negative_rate": 0.002702702702702703,
+      "tp": 369,
+      "fp": 19,
+      "tn": 2972,
+      "fn": 1,
+      "roc_auc": 0.9998472896165976,
+      "pr_auc": 0.9987678152778493,
+      "model": "Logistic Regression",
+      "family": "Classical ML",
+      "train_time_s": 0.1,
+      "single_inference_ms": 0.783
+    },
+    "Random Forest": {
+      "accuracy": 0.9970246950312407,
+      "precision": 0.9945054945054945,
+      "recall": 0.9783783783783784,
+      "f1": 0.9863760217983651,
+      "specificity": 0.9993313273152792,
+      "false_positive_rate": 0.0006686726847208291,
+      "false_negative_rate": 0.021621621621621623,
+      "tp": 362,
+      "fp": 2,
+      "tn": 2989,
+      "fn": 8,
+      "roc_auc": 0.9998721389393406,
+      "pr_auc": 0.9990330139074908,
+      "model": "Random Forest",
+      "family": "Classical ML",
+      "train_time_s": 3.73,
+      "single_inference_ms": 110.259
+    },
+    "HistGradientBoosting": {
+      "accuracy": 0.9964296340374889,
+      "precision": 0.9890710382513661,
+      "recall": 0.9783783783783784,
+      "f1": 0.9836956521739131,
+      "specificity": 0.9986626546305584,
+      "false_positive_rate": 0.0013373453694416582,
+      "false_negative_rate": 0.021621621621621623,
+      "tp": 362,
+      "fp": 4,
+      "tn": 2987,
+      "fn": 8,
+      "roc_auc": 0.9999466869075696,
+      "pr_auc": 0.9995722478765316,
+      "model": "HistGradientBoosting",
+      "family": "Classical ML",
+      "train_time_s": 0.61,
+      "single_inference_ms": 3.336
+    },
+    "RBF SVM": {
+      "accuracy": 0.9854210056530794,
+      "precision": 0.883054892601432,
+      "recall": 1.0,
+      "f1": 0.9378960709759189,
+      "specificity": 0.9836175192243397,
+      "false_positive_rate": 0.016382480775660315,
+      "false_negative_rate": 0.0,
+      "tp": 370,
+      "fp": 49,
+      "tn": 2942,
+      "fn": 0,
+      "roc_auc": 0.9998346390522921,
+      "pr_auc": 0.9987115614552101,
+      "model": "RBF SVM",
+      "family": "Classical ML",
+      "train_time_s": 0.46,
+      "single_inference_ms": 0.314
+    },
+    "MLP (Adam, lr=0.01)": {
+      "accuracy": 0.9952395120499852,
+      "precision": 0.9732620320855615,
+      "recall": 0.9837837837837838,
+      "f1": 0.978494623655914,
+      "specificity": 0.9966566365763958,
+      "false_positive_rate": 0.003343363423604146,
+      "false_negative_rate": 0.016216216216216217,
+      "tp": 364,
+      "fp": 10,
+      "tn": 2981,
+      "fn": 6,
+      "roc_auc": 0.9998355426640281,
+      "pr_auc": 0.9986949190055405,
+      "model": "MLP (Adam, lr=0.01)",
+      "family": "Neural network",
+      "train_time_s": 9.362,
+      "single_inference_ms": 0.039,
+      "val": {
+        "accuracy": 0.9957186544342508,
+        "precision": 0.9697732997481109,
+        "recall": 0.9948320413436692,
+        "f1": 0.9821428571428571,
+        "specificity": 0.9958376690946931,
+        "false_positive_rate": 0.004162330905306972,
+        "false_negative_rate": 0.00516795865633075,
+        "tp": 385,
+        "fp": 12,
+        "tn": 2871,
+        "fn": 2,
+        "roc_auc": 0.9999040978882714,
+        "pr_auc": 0.999306708628751
+      }
+    }
+  },
+  "comparison": [
+    {
+      "model": "Naive rule (distance ≤ 50 m)",
+      "family": "Rule baseline",
+      "accuracy": 0.9009,
+      "precision": 0.5266,
+      "recall": 0.9892,
+      "f1": 0.6873,
+      "roc_auc": 0.9834,
+      "pr_auc": 0.8804,
+      "false_positive_rate": 0.11,
+      "false_negative_rate": 0.0108,
+      "train_time_s": 0.0,
+      "single_inference_ms": 0.002
+    },
+    {
+      "model": "Logistic Regression",
+      "family": "Classical ML",
+      "accuracy": 0.994,
+      "precision": 0.951,
+      "recall": 0.9973,
+      "f1": 0.9736,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9988,
+      "false_positive_rate": 0.0064,
+      "false_negative_rate": 0.0027,
+      "train_time_s": 0.1,
+      "single_inference_ms": 0.783
+    },
+    {
+      "model": "Random Forest",
+      "family": "Classical ML",
+      "accuracy": 0.997,
+      "precision": 0.9945,
+      "recall": 0.9784,
+      "f1": 0.9864,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.999,
+      "false_positive_rate": 0.0007,
+      "false_negative_rate": 0.0216,
+      "train_time_s": 3.73,
+      "single_inference_ms": 110.259
+    },
+    {
+      "model": "HistGradientBoosting",
+      "family": "Classical ML",
+      "accuracy": 0.9964,
+      "precision": 0.9891,
+      "recall": 0.9784,
+      "f1": 0.9837,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9996,
+      "false_positive_rate": 0.0013,
+      "false_negative_rate": 0.0216,
+      "train_time_s": 0.61,
+      "single_inference_ms": 3.336
+    },
+    {
+      "model": "RBF SVM",
+      "family": "Classical ML",
+      "accuracy": 0.9854,
+      "precision": 0.8831,
+      "recall": 1.0,
+      "f1": 0.9379,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9987,
+      "false_positive_rate": 0.0164,
+      "false_negative_rate": 0.0,
+      "train_time_s": 0.46,
+      "single_inference_ms": 0.314
+    },
+    {
+      "model": "MLP (Adam, lr=0.01)",
+      "family": "Neural network",
+      "accuracy": 0.9952,
+      "precision": 0.9733,
+      "recall": 0.9838,
+      "f1": 0.9785,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9987,
+      "false_positive_rate": 0.0033,
+      "false_negative_rate": 0.0162,
+      "train_time_s": 9.362,
+      "single_inference_ms": 0.039
+    }
+  ],
+  "tuned_threshold": {
+    "model": "Random Forest",
+    "threshold": 0.52,
+    "test_metrics": {
+      "accuracy": 0.9970246950312407,
+      "precision": 0.9972375690607734,
+      "recall": 0.9756756756756757,
+      "f1": 0.9863387978142076,
+      "specificity": 0.9996656636576395,
+      "false_positive_rate": 0.00033433634236041456,
+      "false_negative_rate": 0.024324324324324326,
+      "tp": 361,
+      "fp": 1,
+      "tn": 2990,
+      "fn": 9,
+      "roc_auc": 0.9998721389393406,
+      "pr_auc": 0.9990330139074908,
+      "threshold": 0.52,
+      "model": "Random Forest",
+      "val_f1_at_threshold": 0.9871
+    }
+  },
+  "top_features_permutation": [
+    {
+      "feature": "dist_mean_5",
+      "importance": 0.6322852210160897,
+      "std": 0.04239973972922788
+    },
+    {
+      "feature": "speed_kmh",
+      "importance": 0.5544773744491044,
+      "std": 0.0363858812904197
+    },
+    {
+      "feature": "in_zone_time_s",
+      "importance": 0.46035144399483946,
+      "std": 0.029429877977683528
+    },
+    {
+      "feature": "distance_ratio_to_start",
+      "importance": 0.11441459074529967,
+      "std": 0.008297153438491125
+    },
+    {
+      "feature": "min_distance_so_far_m",
+      "importance": 0.010953990735019615,
+      "std": 0.003398577426208224
+    },
+    {
+      "feature": "distance_drop_total_m",
+      "importance": 0.003939622636531093,
+      "std": 0.0005629430696646327
+    },
+    {
+      "feature": "heading_align_mean_5",
+      "importance": 0.0025370949588992666,
+      "std": 0.0010421636762758299
+    },
+    {
+      "feature": "speed_mean_5",
+      "importance": 0.002018481615442691,
+      "std": 0.002259778183801294
+    },
+    {
+      "feature": "closing_speed_ms",
+      "importance": 0.0018944049462782386,
+      "std": 0.0006601922551167586
+    },
+    {
+      "feature": "closing_speed_kmh",
+      "importance": 0.001617836330125,
+      "std": 0.0010123134524062654
+    },
+    {
+      "feature": "heading_alignment",
+      "importance": 0.0011062744646129553,
+      "std": 0.0005531372323064775
+    },
+    {
+      "feature": "along_track_m",
+      "importance": 0.001097352896349979,
+      "std": 0.001584372940852417
+    },
+    {
+      "feature": "dt_s",
+      "importance": 0.0008052049157537766,
+      "std": 0.0006574470606591563
+    },
+    {
+      "feature": "accuracy_m",
+      "importance": 0.00026766930123511834,
+      "std": 0.0010054417069803878
+    },
+    {
+      "feature": "distance_m",
+      "importance": 6.943566736667961e-05,
+      "std": 0.0017482323643586717
+    }
+  ],
+  "mlp_final": {
+    "optimizer": "Adam",
+    "lr": 0.01,
+    "epochs": 40,
+    "best_epoch": 20,
+    "best_val_f1": 0.9821,
+    "val": {
+      "accuracy": 0.9957186544342508,
+      "precision": 0.9697732997481109,
+      "recall": 0.9948320413436692,
+      "f1": 0.9821428571428571,
+      "specificity": 0.9958376690946931,
+      "false_positive_rate": 0.004162330905306972,
+      "false_negative_rate": 0.00516795865633075,
+      "tp": 385,
+      "fp": 12,
+      "tn": 2871,
+      "fn": 2,
+      "roc_auc": 0.9999040978882714,
+      "pr_auc": 0.999306708628751
+    },
+    "test": {
+      "accuracy": 0.9952395120499852,
+      "precision": 0.9732620320855615,
+      "recall": 0.9837837837837838,
+      "f1": 0.978494623655914,
+      "specificity": 0.9966566365763958,
+      "false_positive_rate": 0.003343363423604146,
+      "false_negative_rate": 0.016216216216216217,
+      "tp": 364,
+      "fp": 10,
+      "tn": 2981,
+      "fn": 6,
+      "roc_auc": 0.9998355426640281,
+      "pr_auc": 0.9986949190055405,
+      "model": "MLP (Adam, lr=0.01)",
+      "family": "Neural network",
+      "train_time_s": 9.362,
+      "single_inference_ms": 0.039,
+      "val": {
+        "accuracy": 0.9957186544342508,
+        "precision": 0.9697732997481109,
+        "recall": 0.9948320413436692,
+        "f1": 0.9821428571428571,
+        "specificity": 0.9958376690946931,
+        "false_positive_rate": 0.004162330905306972,
+        "false_negative_rate": 0.00516795865633075,
+        "tp": 385,
+        "fp": 12,
+        "tn": 2871,
+        "fn": 2,
+        "roc_auc": 0.9999040978882714,
+        "pr_auc": 0.999306708628751
+      }
+    },
+    "time_s": 9.362,
+    "diverged": false
+  }
+}

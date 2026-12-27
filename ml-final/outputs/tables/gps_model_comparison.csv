@@ -1,0 +1,7 @@
+model,family,accuracy,precision,recall,f1,roc_auc,pr_auc,false_positive_rate,false_negative_rate,train_time_s,single_inference_ms
+Random Forest,Classical ML,0.997,0.9945,0.9784,0.9864,0.9999,0.999,0.0007,0.0216,3.73,110.259
+HistGradientBoosting,Classical ML,0.9964,0.9891,0.9784,0.9837,0.9999,0.9996,0.0013,0.0216,0.61,3.336
+"MLP (Adam, lr=0.01)",Neural network,0.9952,0.9733,0.9838,0.9785,0.9998,0.9987,0.0033,0.0162,9.362,0.039
+Logistic Regression,Classical ML,0.994,0.951,0.9973,0.9736,0.9998,0.9988,0.0064,0.0027,0.1,0.783
+RBF SVM,Classical ML,0.9854,0.8831,1.0,0.9379,0.9998,0.9987,0.0164,0.0,0.46,0.314
+Naive rule (distance ≤ 50 m),Rule baseline,0.9009,0.5266,0.9892,0.6873,0.9834,0.8804,0.11,0.0108,0.0,0.002

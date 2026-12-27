@@ -1,0 +1,231 @@
+{
+  "real_dataset": {
+    "n_images": 50,
+    "street_scenes": 6,
+    "categories": 21,
+    "category_counts": {
+      "pre2012_standard": 10,
+      "street_vehicle": 6,
+      "trailer": 5,
+      "pre2012_company": 5,
+      "standard_2012": 3,
+      "diplomatic": 2,
+      "legal_entity": 2,
+      "foreign_company": 2,
+      "standard_two_line": 2,
+      "motorcycle": 2,
+      "transit_series": 1,
+      "foreign_resident": 1,
+      "legal_entity_two_line": 1,
+      "pre2012_square": 1,
+      "non_resident_two_line": 1,
+      "non_resident": 1,
+      "defense": 1,
+      "police": 1,
+      "transit": 1,
+      "special": 1,
+      "special_ast": 1
+    },
+    "image_stats": {
+      "width": {
+        "min": 112.0,
+        "median": 1280.0,
+        "mean": 1215.64,
+        "max": 3348.0,
+        "std": 966.84
+      },
+      "height": {
+        "min": 42.0,
+        "median": 375.5,
+        "mean": 452.76,
+        "max": 1920.0,
+        "std": 420.25
+      },
+      "megapixels": {
+        "min": 0.008,
+        "median": 0.587,
+        "mean": 0.81,
+        "max": 4.915,
+        "std": 0.99
+      },
+      "aspect_ratio": {
+        "min": 0.823,
+        "median": 3.6715,
+        "mean": 3.02,
+        "max": 5.157,
+        "std": 1.47
+      },
+      "file_kb": {
+        "min": 2.1,
+        "median": 181.14999999999998,
+        "mean": 314.58,
+        "max": 2398.0,
+        "std": 451.54
+      },
+      "brightness": {
+        "min": 52.01,
+        "median": 157.575,
+        "mean": 156.1,
+        "max": 230.09,
+        "std": 36.41
+      },
+      "contrast": {
+        "min": 48.61,
+        "median": 84.995,
+        "mean": 83.58,
+        "max": 118.11,
+        "std": 18.95
+      },
+      "sharpness": {
+        "min": 39.08,
+        "median": 2332.91,
+        "mean": 8729.43,
+        "max": 245286.72,
+        "std": 34395.31
+      },
+      "edge_density": {
+        "min": 0.0136,
+        "median": 0.08099999999999999,
+        "mean": 0.1,
+        "max": 0.3462,
+        "std": 0.07
+      },
+      "colorfulness": {
+        "min": 87.87,
+        "median": 146.65,
+        "mean": 146.08,
+        "max": 204.58,
+        "std": 31.7
+      }
+    },
+    "plate_char_frequency": {
+      "0": 43,
+      "1": 40,
+      "2": 31,
+      "A": 29,
+      "3": 23,
+      "7": 21,
+      "4": 17,
+      "M": 14,
+      "5": 12,
+      "8": 11,
+      "Z": 11,
+      "B": 10,
+      "6": 9,
+      "9": 9,
+      "H": 8,
+      "D": 7,
+      "K": 7,
+      "L": 6,
+      "N": 6,
+      "P": 6,
+      "C": 5,
+      "E": 5,
+      "T": 4,
+      "O": 3,
+      "F": 3,
+      "Y": 3,
+      "S": 3,
+      "X": 2,
+      "V": 2,
+      "G": 1,
+      "U": 1,
+      "R": 1
+    },
+    "correlation_with_exact_match": {
+      "width": 0.327,
+      "height": 0.118,
+      "megapixels": 0.236,
+      "aspect_ratio": 0.256,
+      "file_kb": 0.296,
+      "brightness": 0.155,
+      "contrast": 0.157,
+      "sharpness": 0.087,
+      "edge_density": -0.351,
+      "colorfulness": 0.163
+    },
+    "correlation_with_effective_match": {
+      "width": 0.273,
+      "height": 0.046,
+      "megapixels": 0.171,
+      "aspect_ratio": 0.275,
+      "file_kb": 0.243,
+      "brightness": 0.223,
+      "contrast": 0.169,
+      "sharpness": 0.086,
+      "edge_density": -0.344,
+      "colorfulness": 0.174
+    },
+    "baseline_metrics": {
+      "total_images": 50,
+      "detected_count": 38,
+      "detection_rate_pct": 76.0,
+      "exact_matches": 27,
+      "partial_matches": 3,
+      "pass_rate_pct": 54.0,
+      "effective_accuracy_pct": 60.0,
+      "avg_latency_ms": 822.8
+    },
+    "baseline_outcomes": {
+      "PASS": 27,
+      "FAIL": 12,
+      "DIFF": 8,
+      "PARTIAL": 3
+    },
+    "baseline_exact_rate_by_group": {
+      "Modern standard": {
+        "n": 8,
+        "exact_rate": 0.625,
+        "effective_rate": 0.625
+      },
+      "Pre-2012": {
+        "n": 16,
+        "exact_rate": 0.875,
+        "effective_rate": 0.875
+      },
+      "Special / foreign": {
+        "n": 11,
+        "exact_rate": 0.455,
+        "effective_rate": 0.636
+      },
+      "Street scene": {
+        "n": 6,
+        "exact_rate": 0.0,
+        "effective_rate": 0.0
+      },
+      "Trailer / transit": {
+        "n": 9,
+        "exact_rate": 0.333,
+        "effective_rate": 0.444
+      }
+    },
+    "baseline_confidence_stats": {
+      "mean_detected": 0.81,
+      "mean_exact": 0.841,
+      "mean_wrong": 0.734
+    }
+  },
+  "synthetic_dataset": {
+    "n_plates": 3600,
+    "n_crops": 26601,
+    "format_counts": {
+      "standard_2012": 1842,
+      "pre2012_standard": 854,
+      "legal_entity_2012": 463,
+      "pre2012_company": 441
+    },
+    "split_crop_counts": {
+      "0": 18485,
+      "1": 3945,
+      "2": 4171
+    },
+    "class_counts_min_max": [
+      391,
+      2506
+    ],
+    "crop_intensity_mean_std": [
+      214.65,
+      61.49
+    ]
+  }
+}

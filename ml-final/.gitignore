@@ -1,0 +1,8 @@
+# Reproducible generated data (regenerate with run_all.sh)
+data/*.npz
+data/gps_dataset.csv
+data/synth_samples/
+
+# Python
+__pycache__/
+*.pyc

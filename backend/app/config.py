@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     CV_SERVICE_URL: str = "http://cv-service:8001"
     CV_SERVICE_TIMEOUT_SECONDS: float = 30.0
 
+    # GPS geofence ML trigger (home gate coordinates used for feature engineering)
+    HOME_LAT: float = 43.238949
+    HOME_LON: float = 76.889709
+    GPS_API_KEY: str = ""
+
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://localhost"
 
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")

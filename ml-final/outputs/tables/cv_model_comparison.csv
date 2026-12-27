@@ -1,0 +1,7 @@
+model,family,accuracy,macro_f1,train_time_s,single_inference_ms
+KNN (k=5),Classical ML,0.8655,0.8217,0.07,8.517
+Random Forest,Classical ML,0.9333,0.9056,18.66,91.667
+Linear SVM,Classical ML,0.9393,0.9113,42.32,0.432
+Logistic Regression,Classical ML,0.9453,0.9209,55.2,0.748
+MLP (PyTorch),Neural network,0.9631,0.9508343407404714,16.01,
+"CNN (PyTorch, Adam)",Neural network,0.9847,0.9743693861128442,107.06,0.393

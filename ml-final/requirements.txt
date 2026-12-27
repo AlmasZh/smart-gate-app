@@ -1,0 +1,18 @@
+# ML Final remake — Python dependencies
+# Python 3.12 (WSL Ubuntu). CPU-only PyTorch wheel:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+seaborn>=0.13
+pillow>=10.0
+opencv-python-headless>=4.10
+joblib>=1.4
+tqdm>=4.66
+torch>=2.4
+python-docx>=1.1
+python-pptx>=1.0
+# Optional: pretrained YOLOv9 plate detector for the 50-image end-to-end evaluation (cv_real_eval.py)
+open-image-models[onnx]>=0.4.0

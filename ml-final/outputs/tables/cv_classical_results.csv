@@ -1,0 +1,5 @@
+model,features,train_samples,test_samples,train_time_s,predict_test_s,single_inference_ms,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,top3_accuracy
+Logistic Regression,HOG 324,14000,4171,55.2,0.097,0.748,0.9453,0.9317,0.9153,0.9209,0.9424,0.9906
+Linear SVM,HOG 324,14000,4171,42.32,0.061,0.432,0.9393,0.9426,0.904,0.9113,0.934,0.9863
+Random Forest,HOG 324,14000,4171,18.66,0.627,91.667,0.9333,0.941,0.8902,0.9056,0.9285,0.9902
+KNN (k=5),HOG 324,14000,4171,0.07,1.873,8.517,0.8655,0.8476,0.804,0.8217,0.8631,0.954

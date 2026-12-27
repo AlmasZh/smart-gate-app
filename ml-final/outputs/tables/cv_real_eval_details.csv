@@ -1,0 +1,51 @@
+id,filename,ground_truth,category,detected_plate,raw_chars,format,n_chars,source,candidate_conf,match_status,cer,processing_time_ms
+1,kz_plate_01.jpg,235 CTO 48,transit_series,O 150 NST,O150NST,pre2012_standard,7,yolo,0.79,DIFF,0.875,636.1
+2,kz_plate_02.jpg,D 001618,diplomatic,D 001 HH,D001HH,pre2012_company,7,yolo,0.888,DIFF,0.429,367.1
+3,kz_plate_03.jpg,D 001618,diplomatic,NOT_FOUND,,,0,,0.0,FAIL,1.0,114.2
+4,kz_plate_04.jpg,H 783497,foreign_resident,H 785 LJ,H785LJ,pre2012_company,7,yolo,0.937,DIFF,0.571,387.1
+5,kz_plate_05.png,Z 313 ZZ,legal_entity,Z 515 ZZ,Z515ZZ,pre2012_company,6,yolo,0.946,DIFF,0.333,310.5
+6,kz_plate_06.png,2573 AD,trailer,X 257 SJ,X257SJ,pre2012_company,8,yolo,0.71,DIFF,0.667,311.5
+7,kz_plate_07.jpg,H 1301 10,foreign_company,H 150 QO,H150QO,pre2012_company,7,yolo,0.923,DIFF,0.571,286.4
+8,kz_plate_08.jpg,42 GHA 10,trailer,L 204 AD,L204AD,pre2012_company,6,yolo,0.918,DIFF,0.714,310.2
+9,kz_plate_09.jpg,237 BLM 01,standard_two_line,NOT_FOUND,,,0,,0.0,FAIL,1.0,284.6
+10,kz_plate_10.png,A 912 NZ,pre2012_company,A 197 IZ,A197IZ,pre2012_company,6,yolo,0.9,DIFF,0.667,304.7
+11,kz_plate_11.png,237 LM 01,legal_entity_two_line,NOT_FOUND,,,0,,0.0,FAIL,1.0,311.8
+12,kz_plate_12.png,H 0105 02,foreign_company,H 105 OZ,H105OZ,pre2012_company,7,yolo,0.931,DIFF,0.429,319.7
+13,kz_plate_13.jpg,660 X 02,trailer,U 600 JI,U600JI,pre2012_company,7,yolo,0.84,DIFF,0.667,296.8
+14,kz_plate_14.jpg,D 912 NZM,pre2012_square,D 179 VZ,D179VZ,pre2012_company,7,yolo,0.939,DIFF,0.714,296.1
+15,kz_plate_15.jpg,237 LM 01,legal_entity,Z 371 VD,Z371VD,pre2012_company,6,yolo,0.948,DIFF,0.714,298.3
+16,kz_plate_16.jpg,4330 AV,motorcycle,NOT_FOUND,,,0,,0.0,FAIL,1.0,126.3
+17,kz_plate_17.png,2401 KB 01,motorcycle,NOT_FOUND,,,0,,0.0,FAIL,1.0,112.8
+18,kz_plate_18.png,F 0478 01,non_resident_two_line,O 107 HL,O107HL,pre2012_company,7,yolo,0.986,DIFF,0.857,296.6
+19,kz_plate_19.png,F 0277 02,non_resident,F 277 OZ,F277OZ,pre2012_company,7,yolo,0.936,DIFF,0.429,313.0
+20,kz_plate_20.jpg,E 419 KLM,pre2012_standard,E 419 KLM,E419KLM,pre2012_standard,7,yolo,0.948,PASS,0.0,310.7
+21,kz_plate_21.jpg,0007 AA,defense,O 007 AA,O007AA,pre2012_company,6,yolo,0.938,DIFF,0.167,369.0
+22,kz_plate_22.jpg,E 146 KP,police,NOT_FOUND,,,0,,0.0,FAIL,1.0,335.6
+23,kz_plate_23.png,2401 AC 01,trailer,NOT_FOUND,,,0,,0.0,FAIL,1.0,119.1
+24,kz_plate_24.png,110391 AN,transit,141 NO 39,141NO39,legal_entity_2012,7,yolo,0.675,DIFF,0.75,541.6
+25,kz_plate_25.png,2971 ACE 02,standard_two_line,O 229 CE,O229CE,pre2012_company,8,yolo,0.915,DIFF,0.778,359.1
+26,kz_plate_26.png,143 ABA 12,standard_2012,145 ABA 12,145ABA12,standard_2012,8,yolo,0.943,DIFF,0.125,365.3
+27,kz_plate_27.jpg,8621 MK,trailer,NOT_FOUND,,,0,,0.0,FAIL,1.0,153.3
+28,kz_plate_28.jpg,A 553 ZYM,pre2012_standard,A 553 ZYV,A553ZYV,pre2012_standard,7,yolo,0.94,DIFF,0.143,338.1
+29,kz_plate_29.png,A 553 ZYM,pre2012_standard,A 555 ZYY,A555ZYY,pre2012_standard,7,yolo,0.933,DIFF,0.286,341.5
+30,kz_plate_30.jpg,429 HUA 12,standard_2012,429 HU 12,429HU12,legal_entity_2012,7,yolo,0.677,DIFF,0.125,390.8
+31,kz_plate_31.jpg,237 BLM 01,standard_2012,Z 375 LVD,Z375LVD,pre2012_standard,7,yolo,0.934,DIFF,0.625,332.6
+32,kz_plate_32.jpg,A 123 ABC,pre2012_standard,Q 234 BC,Q234BC,pre2012_company,6,yolo,0.948,DIFF,0.429,365.7
+33,kz_plate_33.jpg,A 001 KAZ,special,A 001 KAZ,A001KAZ,pre2012_standard,7,yolo,0.94,PASS,0.0,343.4
+34,kz_plate_34.jpg,H 797 BVM,pre2012_standard,S 751 YI,S751YI,pre2012_company,6,yolo,0.954,DIFF,0.857,370.3
+35,kz_plate_35.jpg,M 796 BPN,pre2012_standard,Y 796 DN,Y796DN,pre2012_company,7,yolo,0.941,DIFF,0.429,343.9
+36,kz_plate_36.jpg,P 022 SHM,pre2012_standard,D 022 SHN,D022SHN,pre2012_standard,7,yolo,0.96,DIFF,0.286,328.6
+37,kz_plate_37.jpg,A 882 ADP,pre2012_standard,A 882 ADD,A882ADD,pre2012_standard,7,yolo,0.912,DIFF,0.143,360.9
+38,kz_plate_38.jpg,R 575 KMM,pre2012_standard,NOT_FOUND,,,0,,0.0,FAIL,1.0,131.1
+39,kz_plate_39.jpg,B 253 YON,pre2012_standard,NOT_FOUND,,,0,,0.0,FAIL,1.0,320.0
+40,kz_plate_40.jpg,N 803 BB,pre2012_company,N 805 PB,N805PB,pre2012_company,6,yolo,0.957,DIFF,0.333,311.3
+41,kz_plate_41.jpg,X 763 CD,pre2012_company,X 765 CD,X765CD,pre2012_company,6,yolo,0.95,DIFF,0.167,327.9
+42,kz_plate_42.jpg,Z 313 ZZ,pre2012_company,Z 515 ZZJ,Z515ZZJ,pre2012_standard,8,yolo,0.963,DIFF,0.5,350.9
+43,kz_plate_43.jpg,A 204 AK,pre2012_company,A 204 AK,A204AK,pre2012_company,6,yolo,0.899,PASS,0.0,295.1
+44,kz_plate_44.jpg,455 AST,special_ast,L 551 ST,L551ST,pre2012_company,6,yolo,0.919,DIFF,0.333,334.9
+45,kz_plate_45.jpg,047 PFA 02,street_vehicle,047 DF 11,047DF11,legal_entity_2012,7,yolo,0.905,DIFF,0.5,327.1
+46,kz_plate_46.jpg,771 DLA 02,street_vehicle,181 HZ 02,181HZ02,legal_entity_2012,8,yolo,0.934,DIFF,0.625,298.1
+47,kz_plate_47.jpg,342 AOH 01,street_vehicle,142 AH 01,142AH01,legal_entity_2012,8,yolo,0.9,DIFF,0.25,358.2
+48,kz_plate_48.jpg,848 TTA 01,street_vehicle,D 118 TT,D118TT,pre2012_company,7,yolo,0.888,DIFF,0.75,288.9
+49,kz_plate_49.jpg,107 AES 10,street_vehicle,107 AE 01,107AE01,legal_entity_2012,8,yolo,0.838,DIFF,0.25,495.9
+50,kz_plate_50.jpg,416 AEP 02,street_vehicle,H 163 PD,H163PD,pre2012_company,7,yolo,0.908,DIFF,0.625,481.0

@@ -6,7 +6,7 @@ from sqlalchemy import inspect, text
 
 from app.config import settings
 from app.database import Base, engine
-from app.routers import assistant, auth, family, gate, logs, plates
+from app.routers import assistant, auth, family, gate, gps, logs, plates
 
 
 @asynccontextmanager
@@ -43,6 +43,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(plates.router)
 app.include_router(gate.router)
+app.include_router(gps.router)
 app.include_router(logs.router)
 app.include_router(family.router)
 app.include_router(assistant.router)

@@ -1,0 +1,131 @@
+{
+  "n_images": 50,
+  "detected_count": 40,
+  "detection_rate_pct": 80.0,
+  "exact_matches": 3,
+  "exact_match_pct": 6.0,
+  "partial_matches": 0,
+  "effective_matches": 3,
+  "effective_accuracy_pct": 6.0,
+  "avg_cer": 0.5623,
+  "avg_latency_ms": 321.5,
+  "total_eval_time_s": 16.6,
+  "yolo_available": true,
+  "baseline_metrics": {
+    "total_images": 50,
+    "detected_count": 38,
+    "detection_rate_pct": 76.0,
+    "exact_matches": 27,
+    "partial_matches": 3,
+    "pass_rate_pct": 54.0,
+    "effective_accuracy_pct": 60.0,
+    "avg_latency_ms": 822.8
+  },
+  "by_category": {
+    "defense": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "diplomatic": {
+      "n": 2,
+      "exact": 0,
+      "detected": 1
+    },
+    "foreign_company": {
+      "n": 2,
+      "exact": 0,
+      "detected": 2
+    },
+    "foreign_resident": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "legal_entity": {
+      "n": 2,
+      "exact": 0,
+      "detected": 2
+    },
+    "legal_entity_two_line": {
+      "n": 1,
+      "exact": 0,
+      "detected": 0
+    },
+    "motorcycle": {
+      "n": 2,
+      "exact": 0,
+      "detected": 0
+    },
+    "non_resident": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "non_resident_two_line": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "police": {
+      "n": 1,
+      "exact": 0,
+      "detected": 0
+    },
+    "pre2012_company": {
+      "n": 5,
+      "exact": 1,
+      "detected": 5
+    },
+    "pre2012_square": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "pre2012_standard": {
+      "n": 10,
+      "exact": 1,
+      "detected": 8
+    },
+    "special": {
+      "n": 1,
+      "exact": 1,
+      "detected": 1
+    },
+    "special_ast": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "standard_2012": {
+      "n": 3,
+      "exact": 0,
+      "detected": 3
+    },
+    "standard_two_line": {
+      "n": 2,
+      "exact": 0,
+      "detected": 1
+    },
+    "street_vehicle": {
+      "n": 6,
+      "exact": 0,
+      "detected": 6
+    },
+    "trailer": {
+      "n": 5,
+      "exact": 0,
+      "detected": 3
+    },
+    "transit": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    },
+    "transit_series": {
+      "n": 1,
+      "exact": 0,
+      "detected": 1
+    }
+  }
+}
